@@ -10,16 +10,24 @@ h1 { margin: 0; font-size: 28px; }
 h1 small { color: #8b9ab1; font-size: 13px; font-weight: 400; }
 header p { margin: 5px 0 0; color: #8b9ab1; font-size: 14px; }
 .loop-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.loop-picker button { min-height: 72px; border: 0; border-radius: 14px; color: #26354b; background: #eef2f7; font: inherit; }
+.loop-picker button { min-height: 72px; padding-inline: 2px; border: 0; border-radius: 14px; color: #26354b; background: #eef2f7; font: inherit; }
 .loop-picker strong, .loop-picker span { display: block; }
 .loop-picker strong { font-size: 18px; }
-.loop-picker span { margin-top: 4px; color: #718096; font-size: 12px; }
+.loop-picker span { margin-top: 4px; color: #718096; font-size: 12px; letter-spacing: -.2px; white-space: nowrap; }
 .loop-picker button.selected { color: white; background: #101a30; }
 .loop-picker button.selected span { color: #d9dfeb; }
 .loop-picker button.pending { outline: 3px solid #ffba45; outline-offset: 2px; }
+.ease-picker { display: grid; grid-template-columns: auto repeat(3, 1fr); align-items: center; gap: 6px; }
+.ease-picker > span { margin-right: 3px; font-size: 14px; }
+.ease-picker button { min-height: 36px; border: 0; border-radius: 10px; color: #4e5e75; background: #eef2f7; font: inherit; font-size: 13px; }
+.ease-picker button.selected { color: white; background: #101a30; }
+.ease-picker button.pending { outline: 3px solid #ffba45; outline-offset: 1px; }
+#ease-hint { min-height: 13px; margin: -11px 0 -2px 50px; color: #718096; font-size: 11px; }
+#ease-hint[hidden] { display: block; visibility: hidden; }
 .score { position: relative; height: 118px; overflow: hidden; border-radius: 16px; background: #f7f9fb; }
 #cells { height: 100%; display: grid; }
 .cell { position: relative; display: flex; align-items: center; justify-content: center; border-left: 1px solid #d9e1eb; }
+.syllable { position: absolute; bottom: 8px; color: #65758b; font-size: 11px; }
 .cell.atom-bar { background: #e8f9fb; }
 .mark { width: 8px; height: 8px; border: 2px solid #91a2b8; border-radius: 50%; background: white; }
 .s .mark { width: 13px; height: 13px; border: 0; background: #91a2b8; }
@@ -44,6 +52,7 @@ header p { margin: 5px 0 0; color: #8b9ab1; font-size: 14px; }
   main { padding-top: 10px; gap: 8px; }
   h1 { font-size: 23px; }
   .loop-picker button { min-height: 60px; }
+  .ease-picker button { min-height: 32px; }
   .score { height: 82px; }
   .play { width: 72px; height: 72px; }
   .volume, .wake { min-height: 44px; }

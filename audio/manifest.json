@@ -7,7 +7,29 @@
       "seconds": 2,
       "frames": 96000,
       "sample_rate": 48000,
+      "ease": "1.0",
+      "cell_frames": 24000,
       "sha256": "c33776982ff6b6917127619114260f043df73cbd2ba448f5b9a39e9a4bbfd664"
+    },
+    {
+      "file": "atom-1.1.wav",
+      "source": "rendered",
+      "seconds": 2.2,
+      "frames": 105600,
+      "sample_rate": 48000,
+      "ease": "1.1",
+      "cell_frames": 26400,
+      "sha256": "68df0fad4bb76e0aef4f308451506720e00d1e37f44f3f974b87487766cf83c6"
+    },
+    {
+      "file": "atom-1.2.wav",
+      "source": "rendered",
+      "seconds": 2.4,
+      "frames": 115200,
+      "sample_rate": 48000,
+      "ease": "1.2",
+      "cell_frames": 28800,
+      "sha256": "2eb928a3c0441dd89ae0b9aa8c39de8f1fc4b511904127302602c8b41f9f43c5"
     },
     {
       "file": "molecule.wav",
@@ -15,7 +37,29 @@
       "seconds": 4,
       "frames": 192000,
       "sample_rate": 48000,
+      "ease": "1.0",
+      "cell_frames": 24000,
       "sha256": "a440da04afdb1e563be5605e275430ed1b4ade4a1a811dcf46fc4ddbb8dd61c9"
+    },
+    {
+      "file": "molecule-1.1.wav",
+      "source": "rendered",
+      "seconds": 4.4,
+      "frames": 211200,
+      "sample_rate": 48000,
+      "ease": "1.1",
+      "cell_frames": 26400,
+      "sha256": "910647747831ef376f3fb406f5e5cebba48454e9fbf3229dbb0029ee396a4ca9"
+    },
+    {
+      "file": "molecule-1.2.wav",
+      "source": "rendered",
+      "seconds": 4.8,
+      "frames": 230400,
+      "sample_rate": 48000,
+      "ease": "1.2",
+      "cell_frames": 28800,
+      "sha256": "4b371de688f7c4f121e62bd6db70871872defb442b2a088e1b64a08cc5f360c2"
     },
     {
       "file": "system.wav",
@@ -23,7 +67,29 @@
       "seconds": 8,
       "frames": 384000,
       "sample_rate": 48000,
+      "ease": "1.0",
+      "cell_frames": 24000,
       "sha256": "60e45c51384b02abfe8ca676a10708633d9ffc91d6b6fb97fcbb38b0c5223f0c"
+    },
+    {
+      "file": "system-1.1.wav",
+      "source": "rendered",
+      "seconds": 8.8,
+      "frames": 422400,
+      "sample_rate": 48000,
+      "ease": "1.1",
+      "cell_frames": 26400,
+      "sha256": "c8e5af056904997aecbe5329d0e2a0a48f3993fa0c4876e9db572f1dcda1d3e3"
+    },
+    {
+      "file": "system-1.2.wav",
+      "source": "rendered",
+      "seconds": 9.6,
+      "frames": 460800,
+      "sample_rate": 48000,
+      "ease": "1.2",
+      "cell_frames": 28800,
+      "sha256": "4ef7968a163dae544bb164e554dddb6c53eb34f2de56d0761f8f5bdffb2791ae"
     }
   ]
 }
