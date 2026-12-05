@@ -1,0 +1,49 @@
+/* 세로 폰 한 화면에 맞춘 연습 앱 모양이다. */
+
+:root { color: #172238; background: #fff; font-family: system-ui, -apple-system, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; }
+main { width: min(100%, 430px); min-height: 100dvh; margin: auto; padding: 24px 18px 18px; display: flex; flex-direction: column; align-items: stretch; gap: 17px; }
+header { text-align: center; }
+h1 { margin: 0; font-size: 28px; }
+header p { margin: 5px 0 0; color: #8b9ab1; font-size: 14px; }
+.loop-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.loop-picker button { min-height: 72px; border: 0; border-radius: 14px; color: #26354b; background: #eef2f7; font: inherit; }
+.loop-picker strong, .loop-picker span { display: block; }
+.loop-picker strong { font-size: 18px; }
+.loop-picker span { margin-top: 4px; color: #718096; font-size: 12px; }
+.loop-picker button.selected { color: white; background: #101a30; }
+.loop-picker button.selected span { color: #d9dfeb; }
+.loop-picker button.pending { outline: 3px solid #ffba45; outline-offset: 2px; }
+.score { position: relative; height: 118px; overflow: hidden; border-radius: 16px; background: #f7f9fb; }
+#cells { height: 100%; display: grid; }
+.cell { position: relative; display: flex; align-items: center; justify-content: center; border-left: 1px solid #d9e1eb; }
+.cell.atom-bar { background: #e8f9fb; }
+.mark { width: 8px; height: 8px; border: 2px solid #91a2b8; border-radius: 50%; background: white; }
+.s .mark { width: 13px; height: 13px; border: 0; background: #91a2b8; }
+.S .mark { width: 17px; height: 17px; border: 0; background: #44536a; }
+.B .mark { width: 24px; height: 24px; border: 0; background: #172238; }
+.C .mark { width: 19px; height: 19px; border: 0; border-radius: 2px; background: #f5a000; transform: rotate(45deg); }
+#playhead { position: absolute; z-index: 2; top: 8px; bottom: 8px; width: 3px; background: #f24b4b; transform: translateX(-1px); pointer-events: none; }
+.play { align-self: center; width: 104px; height: 104px; min-height: 44px; border: 0; border-radius: 50%; background: #101a30; }
+.play span { display: inline-block; width: 0; height: 0; margin-left: 8px; border-top: 16px solid transparent; border-bottom: 16px solid transparent; border-left: 25px solid white; }
+.play.running span { width: 26px; height: 32px; margin: 0; border: 0; border-left: 9px solid white; border-right: 9px solid white; }
+.play:disabled { opacity: .45; }
+#counter { margin: -9px 0 0; text-align: center; font-size: 16px; color: #4e5e75; }
+.volume, .wake { min-height: 44px; display: flex; align-items: center; gap: 14px; font-size: 15px; }
+.volume input { flex: 1; accent-color: #101a30; }
+.wake { justify-content: space-between; }
+.wake input { appearance: none; width: 52px; height: 30px; margin: 0; border-radius: 20px; background: #cbd5e1; }
+.wake input:checked { background: #12b981; }
+.wake input::after { content: ""; display: block; width: 24px; height: 24px; margin: 3px; border-radius: 50%; background: white; transition: transform .15s; }
+.wake input:checked::after { transform: translateX(22px); }
+#message { min-height: 18px; margin: -12px 0 0; color: #a33b2b; text-align: center; font-size: 12px; }
+@media (max-height: 650px) {
+  main { padding-top: 10px; gap: 8px; }
+  h1 { font-size: 23px; }
+  .loop-picker button { min-height: 60px; }
+  .score { height: 82px; }
+  .play { width: 72px; height: 72px; }
+  .volume, .wake { min-height: 44px; }
+  #counter { margin-top: -4px; }
+}

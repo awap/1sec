@@ -1,0 +1,29 @@
+{
+  "kit_id": "7ee75e60401ef3810bd176132bd8b9cf4863a146643b18ff03dc0a776e321171",
+  "files": [
+    {
+      "file": "atom.wav",
+      "source": "atom_loop_10m_48000.wav",
+      "seconds": 2,
+      "frames": 96000,
+      "sample_rate": 48000,
+      "sha256": "c33776982ff6b6917127619114260f043df73cbd2ba448f5b9a39e9a4bbfd664"
+    },
+    {
+      "file": "molecule.wav",
+      "source": "molecule_loop_10m_48000.wav",
+      "seconds": 4,
+      "frames": 192000,
+      "sample_rate": 48000,
+      "sha256": "a440da04afdb1e563be5605e275430ed1b4ade4a1a811dcf46fc4ddbb8dd61c9"
+    },
+    {
+      "file": "system.wav",
+      "source": "system_loop_10m_48000.wav",
+      "seconds": 8,
+      "frames": 384000,
+      "sample_rate": 48000,
+      "sha256": "60e45c51384b02abfe8ca676a10708633d9ffc91d6b6fb97fcbb38b0c5223f0c"
+    }
+  ]
+}
