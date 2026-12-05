@@ -58,3 +58,29 @@ header p { margin: 5px 0 0; color: #8b9ab1; font-size: 14px; }
   .volume, .wake { min-height: 44px; }
   #counter { margin-top: -4px; }
 }
+@media (prefers-color-scheme: dark) {
+  :root { color: #edf2f7; background: #0b1220; }
+  h1 small, header p { color: #aab7ca; }
+  .loop-picker button { color: #d9e2ef; background: #1b2638; }
+  .loop-picker span { color: #b7c3d4; }
+  .loop-picker button.selected, .ease-picker button.selected { color: #101827; background: #e5ebf3; }
+  .loop-picker button.selected span { color: #46566d; }
+  .ease-picker button { color: #d9e2ef; background: #1b2638; }
+  #ease-hint, .syllable, #counter { color: #aab7ca; }
+  .score { background: #111b2b; }
+  .cell { border-color: #34445a; }
+  .cell.atom-bar { background: #18323b; }
+  .mark { border-color: #8fa3bb; background: #111b2b; }
+  .s .mark { background: #8fa3bb; }
+  .S .mark { background: #c3cfdd; }
+  .B .mark { background: #f8fafc; }
+  .C .mark { background: #f5a000; }
+  .play { background: #eef2f7; }
+  .play span { border-left-color: #101a30; }
+  .play.running span { border-left-color: #101a30; border-right-color: #101a30; }
+  .volume input { accent-color: #8eb7ff; }
+  .wake input { background: #59697d; }
+  .wake input:checked { background: #19c58b; }
+  .wake input::after { background: #f8fafc; }
+  #message { color: #ff8f7d; }
+}

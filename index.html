@@ -4,13 +4,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
     <meta name="robots" content="noindex">
     <title>1초 템포</title>
-    <link rel="stylesheet" href="./style.css?v=a37441dd">
+    <link rel="stylesheet" href="./style.css?v=ed4f27ec">
   </head>
   <body>
     <main>
-      <header><h1>1초 템포 <small id="version">v0.4</small></h1><p id="kit-label">실험용 · 키트 불러오는 중</p></header>
+      <header><h1>1초 템포 <small id="version">v0.5</small></h1><p id="kit-label">실험용 · 키트 불러오는 중</p></header>
       <section class="loop-picker" aria-label="루프 고르기">
         <button data-loop="atom"><strong>아톰</strong><span>2초마다 한 샷</span></button>
         <button data-loop="molecule"><strong>멀리큘</strong><span>4초마다 한 샷</span></button>
@@ -27,9 +28,9 @@
       <button id="play" class="play" disabled aria-label="시작"><span></span></button>
       <p id="counter">0분 00초 · 0번째 샷</p>
       <label class="volume">음량 <input id="volume" type="range" min="0" max="1" step="0.01" value="1"></label>
-      <label class="wake">화면 켜 두기 <input id="wake" type="checkbox" checked role="switch"></label>
+      <label class="wake">화면 켜 두기 <input id="wake" type="checkbox" role="switch"></label>
       <p id="message" aria-live="polite"></p>
     </main>
-    <script type="module" src="./app.js?v=a37441dd"></script>
+    <script type="module" src="./app.js?v=ed4f27ec"></script>
   </body>
 </html>
