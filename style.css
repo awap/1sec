@@ -7,6 +7,7 @@ body { margin: 0; min-height: 100dvh; }
 main { width: min(100%, 430px); min-height: 100dvh; margin: auto; padding: 24px 18px 18px; display: flex; flex-direction: column; align-items: stretch; gap: 17px; }
 header { text-align: center; }
 h1 { margin: 0; font-size: 28px; }
+h1 small { color: #8b9ab1; font-size: 13px; font-weight: 400; }
 header p { margin: 5px 0 0; color: #8b9ab1; font-size: 14px; }
 .loop-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .loop-picker button { min-height: 72px; border: 0; border-radius: 14px; color: #26354b; background: #eef2f7; font: inherit; }
