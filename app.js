@@ -8,7 +8,7 @@ import {
   sessionElapsed,
   shotCount,
   totalShotCount,
-} from "./timeline.js";
+} from "./timeline.js?v=5eecc715";
 
 export const PATTERNS = {
   atom: "uBuB",
@@ -40,6 +40,25 @@ let running = false;
 let starting = false;
 let animation;
 let wakeLock;
+let wakeRequest = 0;
+let loadFailed = false;
+let loading = false;
+let lastAudioTime;
+let lastClockTime;
+
+const START_FAILED = "소리를 시작하지 못했습니다. 다시 눌러 주세요";
+const INTERRUPTED = "소리가 끊겨 멈췄습니다. 다시 누르면 시작합니다";
+const LOAD_FAILED = "음원을 받지 못했습니다. 다시 누르면 다시 받습니다";
+
+function withTimeout(promise, milliseconds) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("timeout")), milliseconds);
+    Promise.resolve(promise).then(
+      (value) => { clearTimeout(timer); resolve(value); },
+      (error) => { clearTimeout(timer); reject(error); },
+    );
+  });
+}
 
 function drawScore(name) {
   const pattern = PATTERNS[name];
@@ -71,18 +90,31 @@ function updateButtons() {
   });
 }
 
+function promotePending(now) {
+  if (!pending || now < pending.when) return;
+  shotsBefore += shotCount(loopStart, pending.when, SECONDS[activeLoop], lastShotOffset(PATTERNS[activeLoop]));
+  source = pending.source;
+  activeLoop = pending.name;
+  loopStart = pending.when;
+  pending = undefined;
+  drawScore(activeLoop);
+  updateButtons();
+}
+
 function render() {
   if (!running) return;
   const now = context.currentTime;
-  if (pending && now >= pending.when) {
-    shotsBefore += shotCount(loopStart, pending.when, SECONDS[activeLoop], lastShotOffset(PATTERNS[activeLoop]));
-    source = pending.source;
-    activeLoop = pending.name;
-    loopStart = pending.when;
-    pending = undefined;
-    drawScore(activeLoop);
-    updateButtons();
+  const clockNow = performance.now();
+  if (now === lastAudioTime) {
+    if (clockNow - lastClockTime > 1000) {
+      stop(INTERRUPTED);
+      return;
+    }
+  } else {
+    lastAudioTime = now;
+    lastClockTime = clockNow;
   }
+  promotePending(now);
   const pattern = PATTERNS[activeLoop];
   playhead.style.left = `${playheadPosition(loopStart, now, pattern.length) * 100}%`;
   const elapsed = sessionElapsed(sessionStart, now);
@@ -94,19 +126,28 @@ function render() {
 
 async function setWakeLock() {
   if (!running || !wakeToggle.checked || !("wakeLock" in navigator)) return;
+  const request = ++wakeRequest;
   try {
     const lock = await navigator.wakeLock.request("screen");
-    if (running && wakeToggle.checked) wakeLock = lock;
-    else lock.release();
-  } catch {
-    wakeToggle.checked = false;
+    if (request !== wakeRequest || !running || !wakeToggle.checked) {
+      lock.release().catch(() => {});
+      return;
+    }
+    const previous = wakeLock;
+    wakeLock = lock;
+    if (previous !== lock) previous?.release().catch(() => {});
+  } catch (error) {
+    if (request !== wakeRequest) return;
+    if (error?.name === "NotAllowedError") wakeToggle.checked = false;
     message.textContent = "화면 켜 두기를 사용할 수 없습니다";
+    console.error(error);
   }
 }
 
-function stop() {
+function stop(reason = "") {
   running = false;
   starting = false;
+  wakeRequest += 1;
   pending?.source.stop();
   pending = undefined;
   source?.stop();
@@ -116,37 +157,46 @@ function stop() {
   playButton.setAttribute("aria-label", "시작");
   playhead.hidden = true;
   counter.textContent = "0분 00초 · 0번째 샷";
+  drawScore(selectedLoop);
   updateButtons();
   const lock = wakeLock;
   wakeLock = undefined;
   lock?.release().catch(() => {});
+  const oldContext = context;
+  context = undefined;
+  gain = undefined;
+  if (oldContext) {
+    oldContext.onstatechange = null;
+    oldContext.close().catch(() => {});
+  }
+  if (reason) message.textContent = reason;
 }
 
 async function start() {
   if (running || starting) return;
   starting = true;
   playButton.disabled = true;
-  if (!context) {
-    if ("audioSession" in navigator) navigator.audioSession.type = "playback";
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    try { context = new AudioContext({ sampleRate: 48000 }); }
-    catch { context = new AudioContext(); }
-    context.onstatechange = () => {
-      if (running && context.state !== "running") stop();
-    };
-    gain = context.createGain();
-    gain.gain.value = Number(volume.value);
-    gain.connect(context.destination);
-  }
+  if ("audioSession" in navigator) navigator.audioSession.type = "playback";
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  try { context = new AudioContext({ sampleRate: 48000 }); }
+  catch { context = new AudioContext(); }
+  const thisContext = context;
+  const resumed = thisContext.resume();
+  thisContext.onstatechange = () => {
+    if (context === thisContext && running && thisContext.state !== "running") stop(INTERRUPTED);
+  };
+  gain = thisContext.createGain();
+  gain.gain.value = Number(volume.value);
+  gain.connect(thisContext.destination);
+  await withTimeout(resumed, 2000);
   if (!Object.keys(buffers).length) {
-    const entries = await Promise.all(Object.entries(audioData).map(async ([name, data]) =>
-      [name, await context.decodeAudioData(data)]));
+    const entries = await withTimeout(Promise.all(Object.entries(audioData).map(async ([name, data]) =>
+      [name, await thisContext.decodeAudioData(data.slice(0))])), 5000);
     buffers = Object.fromEntries(entries);
     audioData = {};
   }
-  await context.resume();
   activeLoop = selectedLoop;
-  sessionStart = Math.round((context.currentTime + 0.03) * context.sampleRate) / context.sampleRate;
+  sessionStart = Math.round((thisContext.currentTime + 0.03) * thisContext.sampleRate) / thisContext.sampleRate;
   loopStart = sessionStart;
   shotsBefore = 0;
   source = makeSource(activeLoop, loopStart);
@@ -157,12 +207,17 @@ async function start() {
   playButton.classList.add("running");
   playButton.setAttribute("aria-label", "멈춤");
   playhead.hidden = false;
-  await setWakeLock();
+  message.textContent = "";
+  lastAudioTime = thisContext.currentTime;
+  lastClockTime = performance.now();
+  cancelAnimationFrame(animation);
   render();
+  setWakeLock();
 }
 
 buttons.forEach((button) => button.addEventListener("click", () => {
   selectedLoop = button.dataset.loop;
+  if (running) promotePending(context.currentTime);
   if (running && (selectedLoop !== activeLoop || pending)) {
     const when = pending?.when ?? nextBoundary(loopStart, context.currentTime, SECONDS[activeLoop]);
     if (pending) pending.source.stop();
@@ -174,40 +229,73 @@ buttons.forEach((button) => button.addEventListener("click", () => {
 }));
 playButton.addEventListener("click", () => {
   if (running) stop();
+  else if (loadFailed) load();
   else start().catch((error) => {
-    starting = false;
+    console.error(error);
+    stop(START_FAILED);
     playButton.disabled = false;
-    message.textContent = error.message || "재생을 시작하지 못했습니다";
   });
 });
 volume.addEventListener("input", () => { if (gain) gain.gain.value = Number(volume.value); });
-wakeToggle.addEventListener("change", async () => wakeToggle.checked ? setWakeLock() : wakeLock?.release());
-document.addEventListener("visibilitychange", async () => {
+wakeToggle.addEventListener("change", () => {
+  if (wakeToggle.checked) setWakeLock();
+  else {
+    wakeRequest += 1;
+    const lock = wakeLock;
+    wakeLock = undefined;
+    lock?.release().catch(() => {});
+  }
+});
+document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible") return;
-  if (running && context.state !== "running") stop();
-  else await setWakeLock();
+  if (running && context.state !== "running") stop(INTERRUPTED);
+  else setWakeLock();
+});
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted && running) stop(INTERRUPTED);
 });
 
 async function load() {
-  if (!(window.AudioContext || window.webkitAudioContext)) throw new Error("이 브라우저는 Web Audio를 지원하지 않습니다");
-  if (!("wakeLock" in navigator)) {
+  if (loading) return;
+  loading = true;
+  loadFailed = false;
+  playButton.disabled = true;
+  if (!(window.AudioContext || window.webkitAudioContext)) {
+    loading = false;
+    throw new Error("이 브라우저는 Web Audio를 지원하지 않습니다");
+  }
+  const wakeUnsupported = !("wakeLock" in navigator);
+  if (wakeUnsupported) {
     wakeToggle.checked = false;
     wakeToggle.disabled = true;
     message.textContent = "이 브라우저는 화면 켜 두기를 지원하지 않습니다";
   }
-  const manifest = await fetch("./audio/manifest.json").then((response) => {
-    if (!response.ok) throw new Error("음원을 받지 못했습니다");
-    return response.json();
-  });
-  document.querySelector("#kit-label").textContent = `실험용 · 키트 ${manifest.kit_id.slice(0, 8)}`;
-  const entries = await Promise.all(manifest.files.map(async ({ file }) => {
-    const response = await fetch(`./audio/${file}`);
-    if (!response.ok) throw new Error("음원을 받지 못했습니다");
-    return [file.replace(".wav", ""), await response.arrayBuffer()];
-  }));
-  audioData = Object.fromEntries(entries);
-  playButton.disabled = false;
+  try {
+    const manifest = await fetch("./audio/manifest.json").then((response) => {
+      if (!response.ok) throw new Error("audio fetch failed");
+      return response.json();
+    });
+    const entries = await Promise.all(manifest.files.map(async ({ file }) => {
+      const response = await fetch(`./audio/${file}`);
+      if (!response.ok) throw new Error("audio fetch failed");
+      return [file.replace(".wav", ""), await response.arrayBuffer()];
+    }));
+    document.querySelector("#kit-label").textContent = `실험용 · 키트 ${manifest.kit_id.slice(0, 8)}`;
+    audioData = Object.fromEntries(entries);
+    message.textContent = wakeUnsupported ? "이 브라우저는 화면 켜 두기를 지원하지 않습니다" : "";
+  } catch (error) {
+    console.error(error);
+    loadFailed = true;
+    message.textContent = LOAD_FAILED;
+  } finally {
+    loading = false;
+    playButton.disabled = false;
+  }
 }
 
 drawScore(activeLoop);
-load().catch((error) => { message.textContent = error.message || "음원을 받지 못했습니다"; });
+load().catch((error) => {
+  console.error(error);
+  loading = false;
+  message.textContent = error.message;
+});
