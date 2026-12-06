@@ -22,8 +22,6 @@ header p { margin: 5px 0 0; color: #8b9ab1; font-size: 14px; }
 .ease-picker button { min-height: 36px; border: 0; border-radius: 10px; color: #4e5e75; background: #eef2f7; font: inherit; font-size: 13px; }
 .ease-picker button.selected { color: white; background: #101a30; }
 .ease-picker button.pending { outline: 3px solid #ffba45; outline-offset: 1px; }
-#ease-hint { min-height: 13px; margin: -11px 0 -2px 50px; color: #718096; font-size: 11px; }
-#ease-hint[hidden] { display: block; visibility: hidden; }
 .score { position: relative; height: 118px; overflow: hidden; border-radius: 16px; background: #f7f9fb; }
 #cells { height: 100%; display: grid; }
 .cell { position: relative; display: flex; align-items: center; justify-content: center; border-left: 1px solid #d9e1eb; }
@@ -66,7 +64,7 @@ header p { margin: 5px 0 0; color: #8b9ab1; font-size: 14px; }
   .loop-picker button.selected, .ease-picker button.selected { color: #101827; background: #e5ebf3; }
   .loop-picker button.selected span { color: #46566d; }
   .ease-picker button { color: #d9e2ef; background: #1b2638; }
-  #ease-hint, .syllable, #counter { color: #aab7ca; }
+  .syllable, #counter { color: #aab7ca; }
   .score { background: #111b2b; }
   .cell { border-color: #34445a; }
   .cell.atom-bar { background: #18323b; }
