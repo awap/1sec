@@ -12,13 +12,13 @@ import {
   shotCount,
   shotPeriodLabel,
   totalShotCount,
-} from "./timeline.js?v=82926b36";
+} from "./timeline.js?v=5bf1d8dd";
 
 export const PATTERNS = {
   atom: "uBuB",
   molecule: "uSusuBuB",
   system: "CSusuBuBuSusuSus",
-  system12: "CSusuBuBCSusuSusuSusuSus",
+  system12: "CSusuBuBuSusCSusuSusuSus",
 };
 const buttons = [...document.querySelectorAll("[data-loop]")];
 const easeButtons = [...document.querySelectorAll("[data-ease]")];
@@ -394,12 +394,12 @@ async function load() {
     message.textContent = "이 브라우저는 화면 켜 두기를 지원하지 않습니다";
   }
   try {
-    const manifest = await fetch("./audio/manifest.json?v=82926b36").then((response) => {
+    const manifest = await fetch("./audio/manifest.json?v=5bf1d8dd").then((response) => {
       if (!response.ok) throw new Error("audio fetch failed");
       return response.json();
     });
     const entries = await Promise.all(manifest.files.map(async ({ file }) => {
-      const response = await fetch(`./audio/${file}?v=82926b36`);
+      const response = await fetch(`./audio/${file}?v=5bf1d8dd`);
       if (!response.ok) throw new Error("audio fetch failed");
       return [file.replace(".wav", ""), await response.arrayBuffer()];
     }));
