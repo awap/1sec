@@ -9,11 +9,11 @@ header { text-align: center; }
 h1 { margin: 0; font-size: 28px; }
 h1 small { color: #8b9ab1; font-size: 13px; font-weight: 400; }
 header p { margin: 5px 0 0; color: #8b9ab1; font-size: 14px; }
-.loop-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.loop-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .loop-picker button { min-height: 72px; padding-inline: 2px; border: 0; border-radius: 14px; color: #26354b; background: #eef2f7; font: inherit; }
 .loop-picker strong, .loop-picker span { display: block; }
-.loop-picker strong { font-size: 18px; }
-.loop-picker span { margin-top: 4px; color: #718096; font-size: 12px; letter-spacing: -.2px; white-space: nowrap; }
+.loop-picker strong { font-size: 16px; }
+.loop-picker span { min-height: 28px; margin-top: 4px; color: #718096; font-size: 11px; line-height: 14px; letter-spacing: -.2px; white-space: pre-line; }
 .loop-picker button.selected { color: white; background: #101a30; }
 .loop-picker button.selected span { color: #d9dfeb; }
 .loop-picker button.pending { outline: 3px solid #ffba45; outline-offset: 2px; }
@@ -32,6 +32,11 @@ header p { margin: 5px 0 0; color: #8b9ab1; font-size: 14px; }
 .S .mark { width: 17px; height: 17px; border: 0; background: #44536a; }
 .B .mark { width: 24px; height: 24px; border: 0; background: #172238; }
 .C .mark { width: 19px; height: 19px; border: 0; border-radius: 2px; background: #f5a000; transform: rotate(45deg); }
+#cells.system12 .mark { width: 6px; height: 6px; border-width: 1px; }
+#cells.system12 .s .mark { width: 8px; height: 8px; }
+#cells.system12 .S .mark { width: 10px; height: 10px; }
+#cells.system12 .B .mark { width: 14px; height: 14px; }
+#cells.system12 .C .mark { width: 9px; height: 9px; }
 #playhead { position: absolute; z-index: 2; top: 8px; bottom: 8px; width: 3px; background: #f24b4b; transform: translateX(-1px); pointer-events: none; }
 .play { align-self: center; width: 104px; height: 104px; min-height: 44px; border: 0; border-radius: 50%; background: #101a30; }
 .play span { display: inline-block; width: 0; height: 0; margin-left: 8px; border-top: 16px solid transparent; border-bottom: 16px solid transparent; border-left: 25px solid white; }

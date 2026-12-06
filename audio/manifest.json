@@ -90,6 +90,36 @@
       "ease": "1.2",
       "cell_frames": 28800,
       "sha256": "4ef7968a163dae544bb164e554dddb6c53eb34f2de56d0761f8f5bdffb2791ae"
+    },
+    {
+      "file": "system12.wav",
+      "source": "system.wav",
+      "seconds": 12,
+      "frames": 576000,
+      "sample_rate": 48000,
+      "ease": "1.0",
+      "cell_frames": 24000,
+      "sha256": "5ff3b67542d4d029040e9cb32be865ce05d535999194ccc3e1a4f2f08b3f5666"
+    },
+    {
+      "file": "system12-1.1.wav",
+      "source": "rendered",
+      "seconds": 13.2,
+      "frames": 633600,
+      "sample_rate": 48000,
+      "ease": "1.1",
+      "cell_frames": 26400,
+      "sha256": "23e02be7b7340d2e552eda6f71144728b88ae234dcf411adb405ddf77dc10814"
+    },
+    {
+      "file": "system12-1.2.wav",
+      "source": "rendered",
+      "seconds": 14.4,
+      "frames": 691200,
+      "sample_rate": 48000,
+      "ease": "1.2",
+      "cell_frames": 28800,
+      "sha256": "7383084ed604fdf979abc9568a3648c44c2f8cdfc4b3e4c3ec3298449ef272c5"
     }
   ]
 }

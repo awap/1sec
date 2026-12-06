@@ -12,12 +12,13 @@ import {
   shotCount,
   shotPeriodLabel,
   totalShotCount,
-} from "./timeline.js?v=2710d223";
+} from "./timeline.js?v=82926b36";
 
 export const PATTERNS = {
   atom: "uBuB",
   molecule: "uSusuBuB",
   system: "CSusuBuBuSusuSus",
+  system12: "CSusuBuBCSusuSusuSusuSus",
 };
 const buttons = [...document.querySelectorAll("[data-loop]")];
 const easeButtons = [...document.querySelectorAll("[data-ease]")];
@@ -71,6 +72,7 @@ function withTimeout(promise, milliseconds) {
 
 function drawScore(name) {
   const pattern = PATTERNS[name];
+  cells.classList.toggle("system12", name === "system12");
   cells.style.gridTemplateColumns = `repeat(${pattern.length}, 1fr)`;
   cells.replaceChildren(...[...pattern].map((kind, index) => {
     const cell = document.createElement("div");
@@ -128,7 +130,7 @@ function updateButtons() {
     button.setAttribute("aria-checked", String(selected));
   });
   buttons.forEach((button) => {
-    button.querySelector("span").textContent = shotPeriodLabel(PATTERNS[button.dataset.loop], selectedEase);
+    button.querySelector("span").textContent = shotPeriodLabel(PATTERNS[button.dataset.loop], selectedEase).replace(" 한 샷", "\n한 샷");
   });
 }
 
@@ -392,12 +394,12 @@ async function load() {
     message.textContent = "이 브라우저는 화면 켜 두기를 지원하지 않습니다";
   }
   try {
-    const manifest = await fetch("./audio/manifest.json?v=2710d223").then((response) => {
+    const manifest = await fetch("./audio/manifest.json?v=82926b36").then((response) => {
       if (!response.ok) throw new Error("audio fetch failed");
       return response.json();
     });
     const entries = await Promise.all(manifest.files.map(async ({ file }) => {
-      const response = await fetch(`./audio/${file}?v=2710d223`);
+      const response = await fetch(`./audio/${file}?v=82926b36`);
       if (!response.ok) throw new Error("audio fetch failed");
       return [file.replace(".wav", ""), await response.arrayBuffer()];
     }));
