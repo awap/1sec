@@ -8,7 +8,7 @@ export function nextBoundary(startTime, now, seconds, margin = 0.05) {
 export function selectionBoundary(startTime, now, seconds, pendingWhen, pendingSeconds, margin = 0.05) {
   if (pendingWhen === undefined) return nextBoundary(startTime, now, seconds, margin);
   if (pendingWhen - now > margin + 1e-7) return pendingWhen;
-  return nextBoundary(pendingWhen, pendingWhen, pendingSeconds, margin);
+  return nextBoundary(pendingWhen, now, pendingSeconds, margin);
 }
 
 function floorAtBoundary(value) {

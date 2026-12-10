@@ -12,7 +12,7 @@ import {
   shotCount,
   shotPeriodLabel,
   totalShotCount,
-} from "./timeline.js?v=5bf1d8dd";
+} from "./timeline.js?v=d1a92324";
 
 export const PATTERNS = {
   atom: "uBuB",
@@ -135,16 +135,17 @@ function updateButtons() {
 }
 
 function promotePending(now) {
-  if (!pending || now < pending.when) return;
-  const oldCell = cellSeconds(activeEase);
-  shotsBefore += shotCount(loopStart, pending.when, loopSeconds(activeLoop, activeEase), lastShotOffset(PATTERNS[activeLoop], oldCell));
-  source = pending.source;
-  activeLoop = pending.name;
-  activeEase = pending.ease;
-  loopStart = pending.when;
-  pending = pending.next;
-  drawScore(activeLoop);
-  updateButtons();
+  while (pending && now >= pending.when) {
+    const oldCell = cellSeconds(activeEase);
+    shotsBefore += shotCount(loopStart, pending.when, loopSeconds(activeLoop, activeEase), lastShotOffset(PATTERNS[activeLoop], oldCell));
+    source = pending.source;
+    activeLoop = pending.name;
+    activeEase = pending.ease;
+    loopStart = pending.when;
+    pending = pending.next;
+    drawScore(activeLoop);
+    updateButtons();
+  }
 }
 
 function stopPending(item) {
@@ -244,10 +245,19 @@ async function start() {
   gain.gain.value = Number(volume.value);
   gain.connect(thisContext.destination);
   await withTimeout(resumed, 2000);
-  activeLoop = selectedLoop;
-  activeEase = selectedEase;
-  const requiredKey = audioKey(activeLoop, activeEase);
-  await withTimeout(decodeBuffer(requiredKey, thisContext), 5000);
+  const decodeDeadline = performance.now() + 5000;
+  while (true) {
+    const loop = selectedLoop;
+    const ease = selectedEase;
+    const remaining = decodeDeadline - performance.now();
+    if (remaining <= 0) throw new Error("timeout");
+    await withTimeout(decodeBuffer(audioKey(loop, ease), thisContext), remaining);
+    if (loop === selectedLoop && ease === selectedEase) {
+      activeLoop = loop;
+      activeEase = ease;
+      break;
+    }
+  }
   sessionStart = Math.round((thisContext.currentTime + 0.03) * thisContext.sampleRate) / thisContext.sampleRate;
   loopStart = sessionStart;
   shotsBefore = 0;
@@ -391,15 +401,17 @@ async function load() {
   if (wakeUnsupported) {
     wakeToggle.checked = false;
     wakeToggle.disabled = true;
-    message.textContent = "이 브라우저는 화면 켜 두기를 지원하지 않습니다";
   }
+  message.textContent = "음원을 받는 중입니다";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 60000);
   try {
-    const manifest = await fetch("./audio/manifest.json?v=5bf1d8dd").then((response) => {
+    const manifest = await fetch("./audio/manifest.json?v=d1a92324", { signal: controller.signal }).then((response) => {
       if (!response.ok) throw new Error("audio fetch failed");
       return response.json();
     });
     const entries = await Promise.all(manifest.files.map(async ({ file }) => {
-      const response = await fetch(`./audio/${file}?v=5bf1d8dd`);
+      const response = await fetch(`./audio/${file}?v=d1a92324`, { signal: controller.signal });
       if (!response.ok) throw new Error("audio fetch failed");
       return [file.replace(".wav", ""), await response.arrayBuffer()];
     }));
@@ -413,6 +425,7 @@ async function load() {
     loadFailed = true;
     message.textContent = LOAD_FAILED;
   } finally {
+    clearTimeout(timeout);
     loading = false;
     playButton.disabled = false;
   }
